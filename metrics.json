@@ -1,0 +1,12 @@
+{
+  "_README": "Values are entered by a person from the PDF. page = PDF page index (1 = first page of the file). Do not copy numbers from an LLM or from memory. A row is only charted when value, page, quote and verified_by are all set.",
+  "operating_margin": {
+    "label": "Operating margin",
+    "unit": "%",
+    "values": {
+      "TCS":     {"value": null, "unit": "%", "fiscal_year": "FY2025-26", "page": null, "quote": "", "verified_by": ""},
+      "Infosys": {"value": null, "unit": "%", "fiscal_year": "FY2025-26", "page": null, "quote": "", "verified_by": ""},
+      "HCLTech": {"value": null, "unit": "%", "fiscal_year": "FY2025-26", "page": null, "quote": "", "verified_by": ""}
+    }
+  }
+}

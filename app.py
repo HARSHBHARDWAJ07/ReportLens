@@ -1,7 +1,10 @@
 """ReportLens Streamlit app: Q&A with verified citations, comparison chart (Stage 5), sources."""
+import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 import config
+import metrics as metrics_mod
 from answer import NOT_FOUND, answer
 
 st.set_page_config(page_title="ReportLens", layout="wide")
@@ -55,7 +58,26 @@ with tab_qa:
         show_passages(res["passages"])
 
 with tab_chart:
-    st.info("The comparison chart is added in Stage 5 (values must be verified by a person against the PDFs).")
+    all_metrics = {k: v for k, v in metrics_mod.load().items() if not k.startswith("_")}
+    key = st.selectbox("Metric", list(all_metrics), format_func=lambda k: all_metrics[k]["label"])
+    metric = all_metrics[key]
+    prep = metrics_mod.prepare(metric)
+    for w in prep["warnings"]:
+        st.warning(w)
+    if prep["rows"]:
+        df = pd.DataFrame(prep["rows"])
+        fig = px.bar(df, x="company", y="value", text="value", color="company",
+                     custom_data=["page", "fiscal_year", "unit", "verified_by"],
+                     labels={"value": f"{metric['label']} ({metric['unit']})", "company": ""})
+        fig.update_traces(hovertemplate="<b>%{x}</b><br>%{y} %{customdata[2]}<br>%{customdata[1]}, PDF page %{customdata[0]}"
+                                        "<br>verified by %{customdata[3]}<extra></extra>")
+        fig.update_layout(showlegend=False)
+        st.plotly_chart(fig, use_container_width=True)
+        st.caption(f"{metric['label']} in {metric['unit']}. Hover a bar for the fiscal year and PDF page. "
+                   "Values were typed by a person from the PDF; pages are PDF indexes, not printed labels.")
+        st.dataframe(df[["company", "value", "unit", "fiscal_year", "page", "quote", "verified_by"]], hide_index=True)
+    else:
+        st.info("No verified values yet. Fill metrics.json from the PDFs (see scripts/find_metric_pages.py for candidate pages).")
 
 with tab_src:
     st.write("Source register. Page numbers in citations are PDF page indexes (1 = first page of the file), not printed page labels.")
