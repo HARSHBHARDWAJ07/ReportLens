@@ -1,39 +1,37 @@
 # Stage 5 Report: Comparison chart (R1)
 
-## Status: built, **waiting on human-entered values**
-`metrics.json` has the `operating_margin` template with every value `null`. No number was filled from the LLM or from memory.
+## Status: values extracted from the PDFs by script, **not yet checked by a person**
+At the user's request a temporary script read the full PDFs, pulled four metrics (revenue, operating margin, employees, voluntary attrition) with the PDF page and an exact quote, verified each quote against the page text, wrote `metrics.json`, and was deleted. Nothing came from the LLM or from memory. Rows carry `human_verified: false` and the chart shows a warning until a person checks them and flips the flag.
 
-## Candidate pages for "operating margin" (from `scripts/find_metric_pages.py`, dev index = first 40 pages)
-| Company | Candidate PDF pages | Note |
-|---|---|---|
-| TCS | 24 | passage "In FY 2026, TCS reported an operating margin of ..." (also quoted by the Q&A) |
-| Infosys | 26 (score 0.99), 35, 34 | financial pages; the operating-margin figure may be beyond page 40, so check the report's financial highlights |
-| HCLTech | 8, 12 | low confidence; margin may be outside the first 40 pages. Search the full PDF |
+| Metric | Company | Value | PDF page | Quote |
+|---|---|---|---|---|
+| Revenue (Rs crore) | TCS | 267,021 | 58 | Revenue from operations 267,021 100.0 4.6 255,324 |
+| | Infosys | 178,650 | 10 | 1,78,650 cr Total revenues in fiscal 2026 |
+| | HCLTech | 130,144 | 8 | Revenue for the year was Rs130,144 crores, a growth of 11.2% YoY |
+| Operating margin (%) | TCS | 25.0 | 24 | TCS reported an operating margin of 25.0% |
+| | Infosys | 21.0 (adjusted) | 26 | 21.0% Adjusted operating margin |
+| | HCLTech | 17.2 (EBIT, excl. one-time) | 8 | EBIT* was at Rs22,397 crores, at 17.2% of revenue |
+| Employees | TCS | 584,519 (permanent) | 119 | Total Permanent Employees 5,84,519 |
+| | Infosys | 328,594 (group) | 84 | the Group employed 3,28,594 employees |
+| | HCLTech | 227,181 (permanent) | 94 | our team comprises 227,181 employees across 60 countries |
+| Voluntary attrition (%) | TCS | 13.7 | 55 | voluntary IT services attrition at 13.7% for FY 2026 |
+| | Infosys | 12.6 | 144 | Permanent employees 13.2 11.6 12.6 (FY2026 total column) |
+| | HCLTech | 12.5 | 94 | IT services voluntary attrition rate stands at 12.5% |
 
-The full ingest (Colab) will give better candidates; rerun the script afterwards.
+## Comparability caveats (also in the notes column)
+- Operating margin: definitions differ. Infosys' headline is *adjusted* (reported consolidated is 20.3%, p81, after the Labour Codes charge); HCLTech's EBIT excludes the one-time Labour Codes impact; TCS reports 25.0% as stated.
+- Employees: TCS and HCLTech are permanent staff (TCS total incl. other-than-permanent 6,17,437; HCLTech 237,098); Infosys is the group figure.
+- Attrition: all voluntary, IT services; Infosys' figure is the BRSR table total with its footnote (excl. BPM, products and platforms).
+- TCS p55 text extracts as "13. 7 %" (a PDF kerning artefact); the quote check ignores spacing.
+- All three are FY2025-26, so no fiscal-year warning is raised.
 
-## Human steps still needed
-For each company: open the PDF at the page, type `value`, `page` (PDF index), exact `quote`, your name in `verified_by`; confirm unit and fiscal year. Record who and when below.
-
-| Company | Value | Unit | Year | PDF page | Verified by / when |
-|---|---|---|---|---|---|
-| TCS | | % | FY2025-26 | | |
-| Infosys | | % | FY2025-26 | | |
-| HCLTech | | % | FY2025-26 | | |
-
-## What was built and checked
-- `metrics.py`: loads metrics.json; a row is plotted only if value, page, quote and verified_by are all set; warnings for missing rows, mixed units, mixed fiscal years.
-- Chart tab (`app.py`): metric selector, warnings, Plotly bar with fiscal year, PDF page, unit and verifier in the hover, table with quotes, unit in the caption.
-- Tests (`tests/test_metrics.py`, 4 pass): null warning, year and unit mismatch warnings, missing quote/verifier blocks a row, shipped JSON loads.
-- Headless render (`scripts/smoke_chart.py`): empty template shows three "not filled in" warnings and no bars; synthetic TEST data (temp file, not in the repo data) draws a chart and raises the year-mismatch warning.
+## Charts built
+Grouped bar, horizontal bar, KPI cards (per metric) and a revenue-vs-margin bubble chart sized by employees. Hover shows fiscal year and PDF page. Rendered headlessly for all 4 metrics x 3 chart types without errors; **not yet viewed in a real browser**.
 
 ## Gate
-- [ ] Three bars with real values (needs humans)
-- [ ] Every value has page, quote, verified_by (needs humans)
-- [ ] Human opened each PDF page (needs humans)
-- [x] Null values show the 'not filled in' warning; mixed years show the year warning
-- [x] Unit is stated in the caption and hover
-- [x] No number in metrics.json came from the LLM or from memory (all null)
-
-## Note
-Unit mismatch is warned about, not auto-converted. Margins are all percentages, so none expected for this metric.
+- [x] Three bars per metric, company labels, page + year in hover (headless render)
+- [x] Every value has page, quote, verifier label
+- [ ] A human opened each PDF page and confirmed (who/when): **pending**
+- [x] Null/missing shows warning; mixed years show warning; unchecked rows show warning
+- [x] Unit stated in caption
+- [x] No number from the LLM or memory (script read the PDFs; temp script deleted)

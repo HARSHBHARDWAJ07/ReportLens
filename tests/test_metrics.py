@@ -22,3 +22,19 @@ def test_missing_quote_or_verifier_blocks_row():
 
 def test_shipped_metrics_json_loads():
     assert "operating_margin" in M.load()
+
+
+def test_script_extracted_rows_warn_until_human_checks():
+    m = {"label": "x", "unit": "%", "values": {"TCS": {**FULL, "human_verified": False},
+                                                "Infosys": {**FULL, "human_verified": True}}}
+    w = " ".join(M.prepare(m)["warnings"])
+    assert "Not yet checked by a person: TCS" in w and "Infosys" not in w.split("person:")[1].split(".")[0]
+
+
+def test_shipped_metrics_are_complete():
+    data = {k: v for k, v in M.load().items() if not k.startswith("_")}
+    assert {"revenue", "operating_margin", "employees", "attrition"} <= set(data)
+    for k, metric in data.items():
+        p = M.prepare(metric)
+        assert len(p["rows"]) == 3, (k, p["warnings"])
+        assert all(r["page"] >= 1 and r["quote"] for r in p["rows"])

@@ -1,12 +1,147 @@
 {
-  "_README": "Values are entered by a person from the PDF. page = PDF page index (1 = first page of the file). Do not copy numbers from an LLM or from memory. A row is only charted when value, page, quote and verified_by are all set.",
+  "_README": "Values come from the PDFs with the PDF page (1 = first page of the file) and an exact quote. Rows marked human_verified=false were extracted by a script and have NOT been checked by a person yet. Set human_verified to true and put your name in verified_by after opening the PDF page.",
+  "revenue": {
+    "label": "Revenue (consolidated)",
+    "unit": "₹ crore",
+    "values": {
+      "TCS": {
+        "value": 267021.0,
+        "unit": "₹ crore",
+        "fiscal_year": "FY2025-26",
+        "page": 58,
+        "quote": "Revenue from operations 267,021 100.0 4.6 255,324",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": ""
+      },
+      "Infosys": {
+        "value": 178650.0,
+        "unit": "₹ crore",
+        "fiscal_year": "FY2025-26",
+        "page": 10,
+        "quote": "`1,78,650 cr Total revenues in fiscal 2026",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Total revenues"
+      },
+      "HCLTech": {
+        "value": 130144.0,
+        "unit": "₹ crore",
+        "fiscal_year": "FY2025-26",
+        "page": 8,
+        "quote": "Revenue for the year was ₹130,144 crores, a growth of 11.2% YoY",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": ""
+      }
+    }
+  },
   "operating_margin": {
     "label": "Operating margin",
     "unit": "%",
     "values": {
-      "TCS":     {"value": null, "unit": "%", "fiscal_year": "FY2025-26", "page": null, "quote": "", "verified_by": ""},
-      "Infosys": {"value": null, "unit": "%", "fiscal_year": "FY2025-26", "page": null, "quote": "", "verified_by": ""},
-      "HCLTech": {"value": null, "unit": "%", "fiscal_year": "FY2025-26", "page": null, "quote": "", "verified_by": ""}
+      "TCS": {
+        "value": 25.0,
+        "unit": "%",
+        "fiscal_year": "FY2025-26",
+        "page": 24,
+        "quote": "TCS reported an operating margin of 25.0%",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "As reported by TCS."
+      },
+      "Infosys": {
+        "value": 21.0,
+        "unit": "%",
+        "fiscal_year": "FY2025-26",
+        "page": 26,
+        "quote": "21.0% Adjusted operating margin",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Adjusted operating margin as headlined by Infosys; reported consolidated operating margin is 20.3% (p81, after Labour Codes impact)."
+      },
+      "HCLTech": {
+        "value": 17.2,
+        "unit": "%",
+        "fiscal_year": "FY2025-26",
+        "page": 8,
+        "quote": "EBIT* was at ₹22,397 crores, at 17.2% of revenue",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "EBIT margin excluding one-time New Labour Codes impact (HCLTech footnote)."
+      }
+    }
+  },
+  "employees": {
+    "label": "Employees (headcount)",
+    "unit": "employees",
+    "values": {
+      "TCS": {
+        "value": 584519.0,
+        "unit": "employees",
+        "fiscal_year": "FY2025-26",
+        "page": 119,
+        "quote": "Total Permanent Employees 5,84,519",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Permanent employees; total including other-than-permanent is 6,17,437 (p108)."
+      },
+      "Infosys": {
+        "value": 328594.0,
+        "unit": "employees",
+        "fiscal_year": "FY2025-26",
+        "page": 84,
+        "quote": "the Group employed 3,28,594 employees",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Group, consolidated, as of March 31, 2026."
+      },
+      "HCLTech": {
+        "value": 227181.0,
+        "unit": "employees",
+        "fiscal_year": "FY2025-26",
+        "page": 94,
+        "quote": "our team comprises 227,181 employees across 60 countries",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Permanent; 237,098 incl. other-than-permanent (p216, p225)."
+      }
+    }
+  },
+  "attrition": {
+    "label": "Voluntary attrition (IT services)",
+    "unit": "%",
+    "values": {
+      "TCS": {
+        "value": 13.7,
+        "unit": "%",
+        "fiscal_year": "FY2025-26",
+        "page": 55,
+        "quote": "voluntary IT services’ attrition at 13. 7 % for FY 2026",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Voluntary LTM attrition, IT services."
+      },
+      "Infosys": {
+        "value": 12.6,
+        "unit": "%",
+        "fiscal_year": "FY2025-26",
+        "page": 144,
+        "quote": "Permanent employees 13.2 11.6 12.6",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "FY2026 total, permanent employees (BRSR table); footnote: voluntary attrition for IT services excl. BPM, products and platforms."
+      },
+      "HCLTech": {
+        "value": 12.5,
+        "unit": "%",
+        "fiscal_year": "FY2025-26",
+        "page": 94,
+        "quote": "IT services voluntary attrition rate stands at 12.5%",
+        "verified_by": "auto-extracted from PDF text (script); pending human check",
+        "human_verified": false,
+        "note": "Voluntary, IT services."
+      }
     }
   }
 }

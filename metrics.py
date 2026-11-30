@@ -39,6 +39,10 @@ def prepare(metric: dict) -> dict:
             warnings.append(f"{company}: {', '.join(problems)}. This bar is not shown.")
         else:
             rows.append(r)
+    unchecked = [r["company"] for r in rows if not r.get("human_verified")]
+    if unchecked:
+        warnings.append("Not yet checked by a person: " + ", ".join(unchecked)
+                        + ". Values were extracted from the PDF text by a script; open the cited PDF page to confirm.")
     if len({r["unit"] for r in rows}) > 1:
         warnings.append("Units differ between companies (" + ", ".join(f"{r['company']}: {r['unit']}" for r in rows)
                         + "). Values are not converted automatically; do not compare bar heights directly.")

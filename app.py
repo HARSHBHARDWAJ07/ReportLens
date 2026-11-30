@@ -59,25 +59,61 @@ with tab_qa:
 
 with tab_chart:
     all_metrics = {k: v for k, v in metrics_mod.load().items() if not k.startswith("_")}
-    key = st.selectbox("Metric", list(all_metrics), format_func=lambda k: all_metrics[k]["label"])
+    c1, c2 = st.columns([2, 1])
+    key = c1.selectbox("Metric", list(all_metrics), format_func=lambda k: all_metrics[k]["label"])
+    kind = c2.radio("Chart type", ["Bar", "Horizontal bar", "KPI cards"], horizontal=True)
     metric = all_metrics[key]
     prep = metrics_mod.prepare(metric)
     for w in prep["warnings"]:
         st.warning(w)
     if prep["rows"]:
         df = pd.DataFrame(prep["rows"])
-        fig = px.bar(df, x="company", y="value", text="value", color="company",
-                     custom_data=["page", "fiscal_year", "unit", "verified_by"],
-                     labels={"value": f"{metric['label']} ({metric['unit']})", "company": ""})
-        fig.update_traces(hovertemplate="<b>%{x}</b><br>%{y} %{customdata[2]}<br>%{customdata[1]}, PDF page %{customdata[0]}"
-                                        "<br>verified by %{customdata[3]}<extra></extra>")
-        fig.update_layout(showlegend=False)
-        st.plotly_chart(fig, use_container_width=True)
-        st.caption(f"{metric['label']} in {metric['unit']}. Hover a bar for the fiscal year and PDF page. "
-                   "Values were typed by a person from the PDF; pages are PDF indexes, not printed labels.")
-        st.dataframe(df[["company", "value", "unit", "fiscal_year", "page", "quote", "verified_by"]], hide_index=True)
+        df["note"] = df.get("note", "")
+        unit = metric["unit"]
+        if kind == "KPI cards":
+            for col, (_, r) in zip(st.columns(len(df)), df.iterrows()):
+                col.metric(r["company"], f"{r['value']:,.1f} {unit}" if r["value"] % 1 else f"{r['value']:,.0f} {unit}",
+                           help=f"{r['fiscal_year']}, PDF page {r['page']}: {r['quote']}")
+                col.caption(f"PDF page {r['page']}")
+        else:
+            horiz = kind == "Horizontal bar"
+            fig = px.bar(df, x="value" if horiz else "company", y="company" if horiz else "value", text="value",
+                         color="company", orientation="h" if horiz else "v",
+                         custom_data=["page", "fiscal_year", "unit", "verified_by"],
+                         labels={"value": f"{metric['label']} ({unit})", "company": ""})
+            fig.update_traces(texttemplate="%{text:,.1f}", hovertemplate="<b>%{x}</b><br>%{y} %{customdata[2]}<br>%{customdata[1]}, "
+                              "PDF page %{customdata[0]}<br>%{customdata[3]}<extra></extra>" if not horiz else
+                              "<b>%{y}</b><br>%{x} %{customdata[2]}<br>%{customdata[1]}, PDF page %{customdata[0]}"
+                              "<br>%{customdata[3]}<extra></extra>")
+            fig.update_layout(showlegend=False)
+            st.plotly_chart(fig, use_container_width=True)
+        st.caption(f"{metric['label']} in {unit}. Hover for fiscal year and PDF page. Pages are PDF indexes, not printed labels. "
+                   "Definitions differ between companies; see the notes column.")
+        st.dataframe(df[["company", "value", "unit", "fiscal_year", "page", "quote", "note", "verified_by"]], hide_index=True)
     else:
         st.info("No verified values yet. Fill metrics.json from the PDFs (see scripts/find_metric_pages.py for candidate pages).")
+
+    st.divider()
+    st.subheader("Revenue vs operating margin (bubble size = employees)")
+    try:
+        rev, mar, emp = (metrics_mod.prepare(all_metrics[k])["rows"] for k in ("revenue", "operating_margin", "employees"))
+        by = lambda rows: {r["company"]: r for r in rows}
+        rev, mar, emp = by(rev), by(mar), by(emp)
+        common = [c for c in config.COMPANIES if c in rev and c in mar and c in emp]
+        if common:
+            bdf = pd.DataFrame([{"company": c, "revenue": rev[c]["value"], "margin": mar[c]["value"],
+                                 "employees": emp[c]["value"],
+                                 "pages": f"revenue p{rev[c]['page']}, margin p{mar[c]['page']}, employees p{emp[c]['page']}"}
+                                for c in common])
+            bfig = px.scatter(bdf, x="revenue", y="margin", size="employees", color="company", hover_name="company",
+                              hover_data={"pages": True, "revenue": ":,.0f", "margin": ":.1f", "employees": ":,.0f"},
+                              size_max=60, labels={"revenue": "Revenue (₹ crore)", "margin": "Operating margin (%)"})
+            st.plotly_chart(bfig, use_container_width=True)
+            st.caption("Margins use each company's headline definition (see notes above); headcounts are permanent/group employees as noted.")
+        else:
+            st.info("Needs revenue, operating margin and employees for at least one company.")
+    except KeyError:
+        st.info("Bubble chart needs the revenue, operating_margin and employees metrics in metrics.json.")
 
 with tab_src:
     st.write("Source register. Page numbers in citations are PDF page indexes (1 = first page of the file), not printed page labels.")
