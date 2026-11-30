@@ -143,5 +143,340 @@
         "note": "Voluntary, IT services."
       }
     }
+  },
+  "_breakdowns": {
+    "geography": {
+      "label": "Revenue by geography",
+      "unit": "% of revenue",
+      "categories": [
+        "North America / Americas",
+        "Europe",
+        "India",
+        "Rest of world"
+      ],
+      "companies": {
+        "TCS": {
+          "rows": [
+            {
+              "category": "North America / Americas",
+              "source_label": "Americas",
+              "page": 69,
+              "amount_crore": 134998.0,
+              "value": 50.6,
+              "quote": "Americas 134,998"
+            },
+            {
+              "category": "Europe",
+              "source_label": "United Kingdom",
+              "page": 69,
+              "amount_crore": 46444.0,
+              "value": 17.4,
+              "quote": "U nited Kingdom 46,444"
+            },
+            {
+              "category": "Europe",
+              "source_label": "Continental Europe",
+              "page": 69,
+              "amount_crore": 41023.0,
+              "value": 15.4,
+              "quote": "Continental Europe 41,023"
+            },
+            {
+              "category": "India",
+              "source_label": "India",
+              "page": 69,
+              "amount_crore": 15775.0,
+              "value": 5.9,
+              "quote": "India 15,775"
+            },
+            {
+              "category": "Rest of world",
+              "source_label": "Others (APAC, MEA)",
+              "page": 69,
+              "amount_crore": 28781.0,
+              "value": 10.8,
+              "quote": "Others 28,781"
+            }
+          ],
+          "note": "Americas includes Latin America; Others = APAC + Middle East & Africa (TCS 10-year table, Rs crore).",
+          "fiscal_year": "FY2025-26",
+          "verified_by": "auto-extracted from PDF text (script); pending human check",
+          "human_verified": false
+        },
+        "Infosys": {
+          "rows": [
+            {
+              "category": "North America / Americas",
+              "source_label": "North America",
+              "page": 10,
+              "value": 56.1,
+              "quote": "North America 56.1%"
+            },
+            {
+              "category": "Europe",
+              "source_label": "Europe",
+              "page": 10,
+              "value": 32.1,
+              "quote": "Europe 32.1%"
+            },
+            {
+              "category": "India",
+              "source_label": "India",
+              "page": 10,
+              "value": 2.9,
+              "quote": "India 2.9%"
+            },
+            {
+              "category": "Rest of world",
+              "source_label": "Rest of the World",
+              "page": 10,
+              "value": 8.9,
+              "quote": "Rest of the World 8.9%"
+            }
+          ],
+          "note": "Shares of total revenues FY2026 (also in Rs crore on p80).",
+          "fiscal_year": "FY2025-26",
+          "verified_by": "auto-extracted from PDF text (script); pending human check",
+          "human_verified": false
+        },
+        "HCLTech": {
+          "rows": [
+            {
+              "category": "North America / Americas",
+              "source_label": "USA",
+              "page": 116,
+              "value": 55.5,
+              "quote": "United States of America (USA) 72,206 55.5%"
+            },
+            {
+              "category": "Europe",
+              "source_label": "Europe",
+              "page": 116,
+              "value": 28.1,
+              "quote": "Europe 36,574 28.1%"
+            },
+            {
+              "category": "India",
+              "source_label": "India",
+              "page": 116,
+              "value": 3.0,
+              "quote": "India* 3,941 3.0%"
+            },
+            {
+              "category": "Rest of world",
+              "source_label": "Rest of the world",
+              "page": 116,
+              "value": 13.4,
+              "quote": "Rest of the world 17,423 13.4%"
+            }
+          ],
+          "note": "HCLTech reports USA only (not all of the Americas).",
+          "fiscal_year": "FY2025-26",
+          "verified_by": "auto-extracted from PDF text (script); pending human check",
+          "human_verified": false
+        }
+      }
+    },
+    "vertical": {
+      "label": "Revenue by industry vertical",
+      "unit": "% of revenue",
+      "categories": [
+        "Financial services",
+        "Manufacturing",
+        "Retail & consumer",
+        "Communication, media & telecom",
+        "Life sciences & healthcare",
+        "Technology",
+        "Energy, utilities & public services",
+        "Other / unallocated"
+      ],
+      "companies": {
+        "TCS": {
+          "rows": [
+            {
+              "category": "Financial services",
+              "source_label": "Banking, Financial Services and Insurance",
+              "page": 59,
+              "amount_crore": 103363.0,
+              "value": 38.7,
+              "quote": "Banking, Financial Services and Insurance 103,363"
+            },
+            {
+              "category": "Retail & consumer",
+              "source_label": "Consumer Business",
+              "page": 59,
+              "amount_crore": 42432.0,
+              "value": 15.9,
+              "quote": "Consumer Business 42,432"
+            },
+            {
+              "category": "Communication, media & telecom",
+              "source_label": "Communication, Media and Technology",
+              "page": 59,
+              "amount_crore": 39474.0,
+              "value": 14.8,
+              "quote": "Communication, Media and Technology 39,474"
+            },
+            {
+              "category": "Life sciences & healthcare",
+              "source_label": "Life Sciences and Healthcare",
+              "page": 59,
+              "amount_crore": 27745.0,
+              "value": 10.4,
+              "quote": "Life Sciences and Healthcare 27,745"
+            },
+            {
+              "category": "Manufacturing",
+              "source_label": "Manufacturing",
+              "page": 59,
+              "amount_crore": 26614.0,
+              "value": 10.0,
+              "quote": "Manufacturing 26,614"
+            },
+            {
+              "category": "Other / unallocated",
+              "source_label": "Others",
+              "page": 59,
+              "amount_crore": 27393.0,
+              "value": 10.3,
+              "quote": "Others 27,393"
+            }
+          ],
+          "note": "TCS has no separate technology or energy/utilities vertical; they sit in 'Others' and 'Communication, Media and Technology'.",
+          "fiscal_year": "FY2025-26",
+          "verified_by": "auto-extracted from PDF text (script); pending human check",
+          "human_verified": false
+        },
+        "Infosys": {
+          "rows": [
+            {
+              "category": "Financial services",
+              "source_label": "Financial Services",
+              "page": 80,
+              "amount_crore": 49908.0,
+              "value": 27.9,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Manufacturing",
+              "source_label": "Manufacturing",
+              "page": 80,
+              "amount_crore": 29078.0,
+              "value": 16.3,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Energy, utilities & public services",
+              "source_label": "Energy, Utilities, Resources and Services",
+              "page": 80,
+              "amount_crore": 23818.0,
+              "value": 13.3,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Retail & consumer",
+              "source_label": "Retail",
+              "page": 80,
+              "amount_crore": 23077.0,
+              "value": 12.9,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Communication, media & telecom",
+              "source_label": "Communication",
+              "page": 80,
+              "amount_crore": 21765.0,
+              "value": 12.2,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Technology",
+              "source_label": "Hi-Tech",
+              "page": 80,
+              "amount_crore": 13928.0,
+              "value": 7.8,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Life sciences & healthcare",
+              "source_label": "Life Sciences",
+              "page": 80,
+              "amount_crore": 12267.0,
+              "value": 6.9,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            },
+            {
+              "category": "Other / unallocated",
+              "source_label": "All other segments",
+              "page": 80,
+              "amount_crore": 4809.0,
+              "value": 2.7,
+              "quote": "Financial Services Manufacturing Energy, Utilities, Resources and Services Retail Communication Hi-Tech Life Sciences All other segments Total Segmental revenues 2026 49,908 29,078 23,818 23,077 21,765 13,928 12,267 4,809 1,78,650"
+            }
+          ],
+          "note": "Segment revenue FY2026, Rs crore (p80); percentages computed from Rs crore.",
+          "fiscal_year": "FY2025-26",
+          "verified_by": "auto-extracted from PDF text (script); pending human check",
+          "human_verified": false
+        },
+        "HCLTech": {
+          "rows": [
+            {
+              "category": "Financial services",
+              "source_label": "Financial Services",
+              "page": 95,
+              "value": 21.4,
+              "quote": "21.4% Financial Services"
+            },
+            {
+              "category": "Manufacturing",
+              "source_label": "Manufacturing",
+              "page": 95,
+              "value": 18.6,
+              "quote": "18.6% Manufacturing"
+            },
+            {
+              "category": "Technology",
+              "source_label": "Technology and Services",
+              "page": 95,
+              "value": 14.8,
+              "quote": "14.8% Technology and Services"
+            },
+            {
+              "category": "Life sciences & healthcare",
+              "source_label": "Lifesciences & Healthcare",
+              "page": 95,
+              "value": 14.2,
+              "quote": "14.2% Lifesciences & Healthcare"
+            },
+            {
+              "category": "Communication, media & telecom",
+              "source_label": "Telecommunications, Media, Publishing & Entertainment",
+              "page": 95,
+              "value": 12.1,
+              "quote": "12.1% Telecommunications, Media, Publishing & Entertainment"
+            },
+            {
+              "category": "Retail & consumer",
+              "source_label": "Retail & CPG",
+              "page": 95,
+              "value": 9.7,
+              "quote": "9.7% Retail & CPG"
+            },
+            {
+              "category": "Energy, utilities & public services",
+              "source_label": "Public Services",
+              "page": 95,
+              "value": 9.2,
+              "quote": "9.2% Public Services"
+            }
+          ],
+          "note": "FY26 contributions across verticals; 'Public Services' includes energy and utilities, travel-transport-logistics and government.",
+          "fiscal_year": "FY2025-26",
+          "verified_by": "auto-extracted from PDF text (script); pending human check",
+          "human_verified": false
+        }
+      }
+    }
   }
 }

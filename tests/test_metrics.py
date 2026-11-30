@@ -38,3 +38,22 @@ def test_shipped_metrics_are_complete():
         p = M.prepare(metric)
         assert len(p["rows"]) == 3, (k, p["warnings"])
         assert all(r["page"] >= 1 and r["quote"] for r in p["rows"])
+
+
+def test_breakdowns_present_and_sum_to_100():
+    bds = M.load_breakdowns()
+    assert {"geography", "vertical"} <= set(bds)
+    for name, sec in bds.items():
+        assert set(sec["companies"]) == {"TCS", "Infosys", "HCLTech"}
+        rows = M.breakdown_frame(sec)
+        for co in sec["companies"]:
+            total = sum(r["value"] for r in rows if r["company"] == co)
+            assert 99.0 <= total <= 101.0, (name, co, total)
+        for c in sec["companies"].values():
+            assert all(r["page"] >= 1 and r["quote"] for r in c["rows"])
+
+
+def test_uk_and_continental_europe_are_merged():
+    rows = M.breakdown_frame(M.load_breakdowns()["geography"])
+    tcs_eu = [r for r in rows if r["company"] == "TCS" and r["category"] == "Europe"]
+    assert len(tcs_eu) == 1 and abs(tcs_eu[0]["value"] - 32.8) < 0.2

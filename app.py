@@ -103,8 +103,47 @@ with tab_chart:
         st.caption(f"{metric['label']} in {unit}. Hover for fiscal year and PDF page. Pages are PDF indexes, not printed labels. "
                    "Definitions differ between companies; see the notes column.")
         st.dataframe(df[["company", "value", "unit", "fiscal_year", "page", "quote", "note", "verified_by"]], hide_index=True)
+        notes = [f"**{r['company']}**: {r['note']}" for r in prep["rows"] if r.get("note")]
+        if notes:
+            st.markdown("**Definitions and caveats**  \n" + "  \n".join(notes))
     else:
         st.info("No verified values yet. Fill metrics.json from the PDFs (see scripts/find_metric_pages.py for candidate pages).")
+
+    st.divider()
+    st.subheader("Revenue composition")
+    bds = metrics_mod.load_breakdowns()
+    if bds:
+        bkey = st.radio("Breakdown", list(bds), format_func=lambda k: bds[k]["label"], horizontal=True)
+        bsec = bds[bkey]
+        bkind = st.radio("Chart type", ["Stacked bar", "Donut"], horizontal=True, key="bkind")
+        bdf = pd.DataFrame(metrics_mod.breakdown_frame(bsec))
+        if not bdf["human_verified"].all():
+            st.warning("Not yet checked by a person: " + ", ".join(sorted(bdf[~bdf["human_verified"]]["company"].unique()))
+                       + ". Shares were extracted from the PDF text by a script; open the cited pages to confirm.")
+        years = {c["fiscal_year"] for c in bsec["companies"].values()}
+        if len(years) > 1:
+            st.warning("Fiscal years differ between companies: " + ", ".join(sorted(years)))
+        cats = [c for c in bsec["categories"] if c in set(bdf["category"])]
+        if bkind == "Stacked bar":
+            bfig = px.bar(bdf, x="company", y="value", color="category", category_orders={"category": cats},
+                          text="value", custom_data=["category", "pages"], labels={"value": "% of revenue", "company": ""})
+            bfig.update_traces(texttemplate="%{text:.1f}%", hovertemplate="<b>%{x}</b><br>%{customdata[0]}: %{y}%"
+                               "<br>PDF page %{customdata[1]}<extra></extra>")
+            st.plotly_chart(bfig, use_container_width=True)
+        else:
+            dcols = st.columns(len(config.COMPANIES))
+            for col, co in zip(dcols, config.COMPANIES):
+                d = bdf[bdf["company"] == co]
+                dfig = px.pie(d, names="category", values="value", hole=0.5, title=co, category_orders={"category": cats},
+                              custom_data=["pages"])
+                dfig.update_traces(hovertemplate="%{label}: %{value}%<br>PDF page %{customdata[0]}<extra></extra>")
+                dfig.update_layout(showlegend=False, margin=dict(t=40, b=0, l=0, r=0))
+                col.plotly_chart(dfig, use_container_width=True)
+        st.caption(f"{bsec['label']} as % of FY2025-26 revenue. Categories are harmonised across companies; "
+                   "where the reports split differently the mapping is stated below. Pages are PDF indexes.")
+        st.markdown("**Mapping notes**  \n" + "  \n".join(f"**{co}**: {c['note']}" for co, c in bsec["companies"].items()))
+        with st.expander("Source rows (page and exact quote for every share)"):
+            st.dataframe(bdf[["company", "category", "value", "pages", "sources"]], hide_index=True)
 
     st.divider()
     st.subheader("Revenue vs operating margin (bubble size = employees)")

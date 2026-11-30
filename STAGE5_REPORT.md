@@ -35,3 +35,10 @@ Grouped bar, horizontal bar, KPI cards (per metric) and a revenue-vs-margin bubb
 - [x] Null/missing shows warning; mixed years show warning; unchecked rows show warning
 - [x] Unit stated in caption
 - [x] No number from the LLM or memory (script read the PDFs; temp script deleted)
+
+## Added: revenue composition (geography and industry vertical)
+Extracted the same way (temporary script, deleted; each row has a PDF page and an exact quote checked against the page text; marked `human_verified: false`). Shown as stacked bar or donut with categories harmonised across companies; the mapping is stated on the chart.
+- Geography: TCS p69 (Rs crore table, UK + Continental Europe merged to Europe, Americas includes Latin America), Infosys p10 (shares), HCLTech p116 (table, USA only).
+- Vertical: TCS p59 (segment table, percentages computed), Infosys p80 (segment table, percentages computed), HCLTech p95 (FY26 contributions).
+- All six company/breakdown sets sum to 100.0-100.1%. Not offered: multi-year line charts (not in the problem statement; TCS p69 and Infosys p16 hold 5-10 year tables if wanted).
+- Tests: 13 pass (adds sum-to-100 and merge checks). Browser check: stacked bar renders.

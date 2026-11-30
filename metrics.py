@@ -50,3 +50,31 @@ def prepare(metric: dict) -> dict:
         warnings.append("Fiscal years differ between companies (" + ", ".join(f"{r['company']}: {r['fiscal_year']}" for r in rows)
                         + "). Compare with care.")
     return {"rows": rows, "warnings": warnings}
+
+
+def load_breakdowns() -> dict:
+    """Revenue-by-geography / vertical sections: {name: {label, unit, categories, companies: {co: {...}}}}."""
+    return load().get("_breakdowns", {})
+
+
+def breakdown_frame(section: dict) -> list[dict]:
+    """Flatten one breakdown into plottable rows: company, category, value (% of revenue), page, quote.
+
+    Rows of the same company and harmonised category (e.g. UK + Continental Europe) are summed.
+    """
+    out = {}
+    for co, c in section["companies"].items():
+        for r in c["rows"]:
+            k = (co, r["category"])
+            row = out.setdefault(k, {"company": co, "category": r["category"], "value": 0.0, "pages": set(),
+                                     "sources": [], "human_verified": c.get("human_verified", False)})
+            row["value"] += r["value"]
+            row["pages"].add(r["page"])
+            row["sources"].append(f"{r['source_label']} ({r['value']}%, p{r['page']}): {r['quote']}")
+    rows = []
+    for row in out.values():
+        row["value"] = round(row["value"], 1)
+        row["pages"] = ", ".join(str(p) for p in sorted(row["pages"]))
+        row["sources"] = " | ".join(row["sources"])
+        rows.append(row)
+    return rows
