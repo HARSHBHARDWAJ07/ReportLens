@@ -30,10 +30,13 @@ CHUNKS_FILE = PROCESSED_DIR / "chunks.jsonl"
 VECTORS_FILE = PROCESSED_DIR / "vectors.npy"
 
 # --- Retrieval ---
-TOP_K_DENSE = 20
-TOP_K_BM25 = 20
+DENSE_K = 30           # dense candidates per pass
+BM25_K = 30            # BM25 candidates per pass
 RRF_K = 60
-TOP_K_RERANK = 6
+RERANK_IN = 10         # fused candidates sent to the reranker, per pass (CPU reranking is slow)
+PER_COMPANY_K = 3      # hits kept per company
+USE_RERANKER = os.getenv("USE_RERANKER", "1") != "0"
+RERANK_MIN = 0.15      # best reranker score below this -> not_found (tune in Stage 6)
 
 # --- Source register: one entry per company ---
 COMPANIES = {
