@@ -8,3 +8,6 @@ __pycache__/
 models_download.*
 ingest_*.log
 streamlit.*
+data/processed/*.jsonl
+data/processed/*.npy
+ingest_*.err
