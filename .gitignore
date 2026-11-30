@@ -1,0 +1,8 @@
+.env
+qdrant_data/
+data/pdfs/
+__pycache__/
+.venv/
+*.pyc
+.hf_cache/
+models_download.*
