@@ -33,29 +33,42 @@ def show_passages(passages):
 
 
 with tab_qa:
-    if "q" not in st.session_state:
-        st.session_state.q = ""
-    st.write("Try a demo question:")
+    st.caption("Chat with the reports. Every answer is built only from retrieved PDF passages and cites the PDF page and an exact quote. "
+               f"Anything the reports do not contain is answered with \"{NOT_FOUND}\" Each question is answered on its own "
+               "(no memory of earlier turns).")
+    if "msgs" not in st.session_state:
+        st.session_state.msgs = []
     cols = st.columns(len(DEMO_QUESTIONS))
+    clicked = None
     for col, dq in zip(cols, DEMO_QUESTIONS):
         if col.button(dq, use_container_width=True):
-            st.session_state.q = dq
-    question = st.text_input("Your question", key="q")
-    if st.button("Ask", type="primary") and question.strip():
+            clicked = dq
+    typed = st.chat_input("Ask about TCS, Infosys or HCLTech annual reports...")
+    question = (typed or clicked or "").strip()
+    if question:
         with st.spinner("Searching the reports..."):
-            res = answer(question.strip())
-        if res["status"] == "answered":
-            st.success(res["answer"])
-            st.subheader("Citations")
-            for c in res["citations"]:
-                st.markdown(f"**{c['company']}** | `{c['file']}` | {c['fiscal_year']} | **PDF page {c['page']}**")
-                st.markdown(f"> {c['quote']}")
-        elif res["status"] == "error":
-            st.error(f"Could not generate an answer. {res['reason']}")
-        else:
-            st.warning(NOT_FOUND)
-            st.caption(f"Reason: {res['reason']}")
-        show_passages(res["passages"])
+            res = answer(question)
+        st.session_state.msgs.append({"q": question, "res": res})
+
+    for m in st.session_state.msgs:
+        with st.chat_message("user"):
+            st.write(m["q"])
+        with st.chat_message("assistant"):
+            res = m["res"]
+            if res["status"] == "answered":
+                st.write(res["answer"])
+                for c in res["citations"]:
+                    st.markdown(f"**{c['company']}** | `{c['file']}` | {c['fiscal_year']} | **PDF page {c['page']}**")
+                    st.markdown(f"> {c['quote']}")
+            elif res["status"] == "error":
+                st.error(f"Could not generate an answer. {res['reason']}")
+            else:
+                st.write(NOT_FOUND)
+                st.caption(f"Reason: {res['reason']}")
+            show_passages(res["passages"])
+    if st.session_state.msgs and st.button("Clear chat"):
+        st.session_state.msgs = []
+        st.rerun()
 
 with tab_chart:
     all_metrics = {k: v for k, v in metrics_mod.load().items() if not k.startswith("_")}

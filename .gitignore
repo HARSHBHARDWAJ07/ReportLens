@@ -7,3 +7,4 @@ __pycache__/
 .hf_cache/
 models_download.*
 ingest_*.log
+streamlit.*

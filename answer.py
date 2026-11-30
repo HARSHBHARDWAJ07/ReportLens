@@ -12,7 +12,7 @@ import sys
 import config
 import retrieve as R
 
-NOT_FOUND = "Not found in the reports."
+NOT_FOUND = "Not available in the reports."
 
 SYSTEM = """You answer questions about company annual reports using ONLY the numbered passages provided.
 Rules:
