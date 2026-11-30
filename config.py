@@ -11,7 +11,7 @@ load_dotenv(ROOT / ".env")
 PDF_DIR = ROOT / "data" / "pdfs"
 PROCESSED_DIR = ROOT / "data" / "processed"
 QDRANT_PATH = ROOT / "qdrant_data"
-COLLECTION = "reportlens"
+COLLECTION = "annual_reports"
 
 # --- Models ---
 EMBED_MODEL = "BAAI/bge-m3"
@@ -19,6 +19,15 @@ RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.deepseek.com")
 LLM_MODEL = os.getenv("LLM_MODEL", "deepseek-chat")
+
+# --- Ingestion ---
+EMBED_DIM = 1024
+CHUNK_SIZE = 1000      # max characters per text/table chunk
+CHUNK_OVERLAP = 150
+EMBED_BATCH = 16
+EMBED_MAX_LEN = 512
+CHUNKS_FILE = PROCESSED_DIR / "chunks.jsonl"
+VECTORS_FILE = PROCESSED_DIR / "vectors.npy"
 
 # --- Retrieval ---
 TOP_K_DENSE = 20

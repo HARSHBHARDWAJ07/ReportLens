@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 .hf_cache/
 models_download.*
+ingest_*.log
